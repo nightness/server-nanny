@@ -1,0 +1,37 @@
+# Server Nanny Configuration File
+# Copy this to /etc/server-nanny/config.toml and customize
+
+[monitoring]
+# URL to monitor for internet connectivity
+# This should be a reliable external website or your own monitoring endpoint
+url = "https://example.com"
+
+# How often to perform monitoring checks (in seconds)
+check_interval_secs = 30
+
+[thresholds]
+# Memory usage threshold (percentage)
+# System will reboot if memory usage exceeds this percentage
+memory_usage_percent = 95.0
+
+# CPU usage threshold (percentage)
+# System will reboot if CPU stays above this level for the specified duration
+cpu_usage_percent = 95.0
+
+# How long CPU must be maxed out before triggering reboot (in seconds)
+cpu_high_duration_secs = 300  # 5 minutes
+
+[timeouts]
+# How long internet connectivity must be lost before triggering reboot (in seconds)
+internet_loss_secs = 300  # 5 minutes
+
+# Minimum uptime required before system can reboot (in seconds)
+# This prevents reboots immediately after boot
+minimum_uptime_secs = 300  # 5 minutes
+
+[logging]
+# Directory where logs will be stored
+log_dir = "/var/log/server-nanny"
+
+# Log level: trace, debug, info, warn, error
+log_level = "info"

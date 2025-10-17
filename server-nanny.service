@@ -1,0 +1,54 @@
+[Unit]
+Description=Server Nanny - System Health Monitor and Auto-Recovery Daemon
+Documentation=man:server-nanny(8)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/server-nanny
+Restart=always
+RestartSec=10
+
+# Security hardening
+# Note: Some restrictions are relaxed because we need reboot capability
+User=root
+Group=root
+
+# Filesystem protections
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/log/server-nanny /var/lib/server-nanny
+PrivateTmp=yes
+
+# Kernel restrictions
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+
+# Process restrictions
+NoNewPrivileges=no
+PrivateDevices=no
+RestrictRealtime=yes
+RestrictSUIDSGID=no
+LockPersonality=yes
+
+# Network restrictions (note: we need network access for connectivity checks)
+RestrictAddressFamilies=AF_INET AF_INET6
+
+# System call restrictions
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @reboot
+
+# Resource limits
+LimitNOFILE=1024
+TasksMax=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=server-nanny
+
+[Install]
+WantedBy=multi-user.target
